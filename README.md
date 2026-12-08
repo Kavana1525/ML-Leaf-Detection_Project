@@ -1,36 +1,34 @@
-# Leaf Disease Detection Using CNN
+# Leaf Disease Detection Using Deep Learning
 
 ## Project Overview
-This project uses a Convolutional Neural Network (CNN) to detect and classify plant leaf diseases from images. It identifies healthy and diseased leaves of pepper, potato, and tomato plants.
+This project classifies plant leaf images into healthy and diseased categories using a deep learning model (MobileNetV2 transfer learning, fine-tuned on leaf images). It covers pepper, potato, and tomato leaves (15 classes) and includes a small web app to test predictions.
 
 ## Problem Statement
-Plant diseases can affect crop quality and productivity. This project uses image classification to identify leaf diseases and support early disease detection.
+Plant diseases reduce crop quality and yield. Automated image classification can support early detection of leaf diseases.
 
 ## Objectives
 - Detect plant diseases from leaf images.
 - Classify images into 15 disease and healthy categories.
-- Evaluate model performance using validation data.
-- Apply CNN for automated plant disease classification.
+- Evaluate the model on a held-out test set.
+- Provide a simple web interface to upload a leaf and get a prediction.
 
 ## Technologies Used
-- Python
-- Google Colab
-- TensorFlow / Keras
-- CNN
-- NumPy
-- Matplotlib
+- Python, Google Colab
+- TensorFlow / Keras (MobileNetV2 transfer learning)
+- scikit-learn, NumPy, Matplotlib, Seaborn
+- FastAPI (backend) and React + Vite (frontend)
+- PyTorch / torchvision (MobileNetV3-Small leaf vs non-leaf detector)
 
 ## Dataset
-The project uses the PlantVillage dataset containing images of pepper, potato, and tomato leaves.
+PlantVillage dataset (15-class version: pepper, potato and tomato leaves), about 20,640 images.
 
-**Number of classes:** 15
+Dataset link: https://www.kaggle.com/datasets/arjuntejaswi/plant-village
 
-**Dataset download:**  
-[Download PlantVillage Dataset from Kaggle](https://www.kaggle.com/datasets/abdallahalidev/plantvillage-dataset)
+Split used for training: 70% train, 15% validation, 15% test (per class).
 
-### Classes
-- Pepper Bacterial Spot
-- Pepper Healthy
+## Classes
+- Pepper Bell Bacterial Spot
+- Pepper Bell Healthy
 - Potato Early Blight
 - Potato Late Blight
 - Potato Healthy
@@ -45,34 +43,40 @@ The project uses the PlantVillage dataset containing images of pepper, potato, a
 - Tomato Mosaic Virus
 - Tomato Healthy
 
+## Model
+- Base model: MobileNetV2 (ImageNet weights), input size 224x224
+- Head: Global Average Pooling, Dense(256), Dropout, Softmax (15 classes)
+- Training: 5 epochs with the base frozen, then 5 epochs of fine-tuning (class weights used for imbalance)
+
 ## Model Performance
-- Validation images: 4,128
-- Validation accuracy: **94.67%**
-- Weighted F1-score: **0.95**
+- Test images: 3,101 (held out, never used in training)
+- Test accuracy: 94.58%
+- Hardest classes: Tomato Early Blight and Tomato Target Spot
 
 ## Project Workflow
 1. Load the PlantVillage dataset.
-2. Preprocess the leaf images.
-3. Train the CNN model.
-4. Evaluate the model using validation images.
-5. Predict the disease from a leaf image.
+2. Split into train / validation / test sets.
+3. Train MobileNetV2 with a custom classification head.
+4. Fine-tune the top layers of the base model.
+5. Evaluate on the test set.
+6. Serve predictions through a FastAPI backend and React frontend.
 
 ## How to Run
 1. Open `MLT_LEAF_DETECTION.ipynb` in Google Colab.
-2. Download the dataset from Kaggle.
-3. Upload the dataset to your Google Drive.
-4. Set the dataset path in the notebook.
-5. Run the notebook cells.
-6. Upload a leaf image to test the prediction.
+2. Download the dataset from Kaggle and upload it to your Google Drive.
+3. Set the dataset path in the notebook.
+4. Run the data split, training, fine-tuning and evaluation cells.
+5. Start the FastAPI backend and the React frontend to upload a leaf image and see the prediction.
 
 ## Results
-The trained CNN model achieved **94.67% validation accuracy** across 15 classes.
+The fine-tuned model reached 94.58% accuracy on the held-out test set across 15 classes.
 
 ## Future Enhancements
-- Include more crops and disease categories.
-- Improve classification of difficult disease classes.
-- Develop a web application for disease prediction.
+- Add more crops and disease categories.
+- Improve accuracy on difficult classes such as Tomato Early Blight and Target Spot.
+- Test on real field photos (the dataset images are taken in controlled conditions).
+- Deploy the web app online.
 
 ## Author
-Kavana A  
+Kavana A
 B.Tech CSE
