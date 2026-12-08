@@ -23,10 +23,10 @@ Plant diseases can affect crop quality and productivity. This project uses image
 ## Dataset
 The project uses the PlantVillage dataset containing images of pepper, potato, and tomato leaves.
 
-**Dataset classes:** 15
+**Number of classes:** 15
 
-**Dataset Google Drive link:**  
-[Download PlantVillage Dataset](https://drive.google.com/drive/folders/1AGQccoFABc-aoMawunWxsRwSdvtD4Mn6?usp=sharing)
+**Dataset download:**  
+[Download PlantVillage Dataset from Kaggle](https://www.kaggle.com/datasets/abdallahalidev/plantvillage-dataset)
 
 ### Classes
 - Pepper Bacterial Spot
@@ -59,7 +59,7 @@ The project uses the PlantVillage dataset containing images of pepper, potato, a
 
 ## How to Run
 1. Open `MLT_LEAF_DETECTION.ipynb` in Google Colab.
-2. Download the dataset from the Google Drive link.
+2. Download the dataset from Kaggle.
 3. Upload the dataset to your Google Drive.
 4. Set the dataset path in the notebook.
 5. Run the notebook cells.
@@ -71,7 +71,7 @@ The trained CNN model achieved **94.67% validation accuracy** across 15 classes.
 ## Future Enhancements
 - Include more crops and disease categories.
 - Improve classification of difficult disease classes.
-- Develop a web application for real-time disease prediction.
+- Develop a web application for disease prediction.
 
 ## Author
 Kavana A  
